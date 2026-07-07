@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1000x - Ghea Indrawari ✨</title>
+    <!-- Font Imut dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #ffeef2;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-main: #ff6584;
+            --text-muted: #ffa3b6;
+            --accent-color: #ff3366;
+        }
+
+        body {
+            font-family: 'Comfortaa', cursive;
+            background: linear-gradient(135deg, #ffeef2 0%, #e6f0fa 100%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Dekorasi Elemen Imut */
+        .decor {
+            position: absolute;
+            font-size: 26px;
+            opacity: 0.5;
+            animation: float 4s ease-in-out infinite;
+            user-select: none;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(15deg); }
+        }
+
+        /* Container Utama */
+        .container {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 35px 25px;
+            box-shadow: 0 12px 35px rgba(255, 101, 132, 0.18);
+            backdrop-filter: blur(12px);
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            border: 4px solid #fff;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 26px;
+            margin-bottom: 5px;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 14px;
+            margin-top: 0;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* Tempat Lirik */
+        .lyrics-box {
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 20px;
+            line-height: 1.8;
+            font-weight: bold;
+        }
+
+        .line {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .line.active {
+            display: flex;
+        }
+
+        /* Style Per Kata + Jarak Aman */
+        .word {
+            opacity: 0.25;
+            transform: scale(0.9);
+            transition: all 0.2s ease-in-out;
+            /* Jarak antar kata biar tidak menyatu */
+            margin: 0 8px; 
+            padding: 4px 0;
+            display: inline-block;
+            word-spacing: normal;
+        }
+
+        .word.highlight {
+            opacity: 1;
+            color: var(--accent-color);
+            transform: scale(1.15);
+            text-shadow: 0 0 10px rgba(255, 51, 102, 0.35);
+        }
+
+        /* Audio Player Costume & Imut */
+        .audio-wrapper {
+            margin-top: 10px;
+            padding: 0 10px;
+        }
+        
+        audio {
+            width: 100%;
+            border-radius: 30px;
+            outline: none;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background-color: #fff0f3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Elemen dekorasi lucu mengambang -->
+    <div class="decor" style="top: 12%; left: 8%; animation-delay: 0s;">✨</div>
+    <div class="decor" style="top: 18%; right: 10%; animation-delay: 1s;">🌸</div>
+    <div class="decor" style="bottom: 18%; left: 12%; animation-delay: 1.5s;">💝</div>
+    <div class="decor" style="bottom: 12%; right: 8%; animation-delay: 0.5s;">☁️</div>
+
+    <div class="container">
+        <h1>1000x</h1>
+        <h2>Ghea Indrawari</h2>
+
+        <!-- Box Lirik -->
+        <div class="lyrics-box" id="lyricsBox">
+            <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+
+        <!-- Audio Player -->
+        <div class="audio-wrapper">
+            <audio id="myAudio" controls>
+                <source src="1000.mp3" type="audio/mpeg">
+                Browser kamu tidak mendukung pemutar audio ini.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        // Data lirik presisi per kata
+        const lyricsData = [
+            // BAIT 1
+            { words: ["Kadang", "aku", "iri", "melihat", "mereka"], times: [23.5, 24.2, 24.9, 25.6, 26.5] },
+            { words: ["Tercipta", "seperti", "pasangan", "yang", "sempurna"], times: [29.8, 30.6, 31.4, 32.2, 33.0] },
+            { words: ["Saling", "mencintai", "dan", "begitu", "bahagia"], times: [36.0, 36.8, 37.8, 38.6, 39.5] },
+            { words: ["Dan", "dipuja-puji", "insan", "yang", "memandangnya"], times: [42.2, 43.0, 44.4, 45.1, 46.0] },
+            
+            // PRE-CHORUS
+            { words: ["Lalu", "aku", "memandangmu"], times: [49.2, 50.2, 51.5] },
+            { words: ["Dan", "tersadar", "betapa", "beruntungnya"], times: [55.2, 55.9, 57.0, 58.0] },
+            { words: ["Ada", "cinta", "seperti", "cintamu", "kepadaku"], times: [61.8, 62.5, 63.4, 64.5, 66.0] },
+            { words: ["Ho-oh"], times: [67.5] },
+
+            // CHORUS
+            { words: ["Cukup", "aku", "milikmu", "dan", "kamu", "milikku"], times: [69.0, 69.8, 70.6, 71.6, 72.3, 73.0] },
+            { words: ["Tetap", "di", "sampingku", "sampai", "jadi", "debu"], times: [75.2, 75.8, 76.6, 78.0, 78.8, 79.8] },
+            { words: ["Sampai", "akhir", "waktu"], times: [82.2, 83.1, 84.2] },
+            { words: ["Sampai", "maut", "yang", "bersaksi", "cintaku", "abadi"], times: [87.8, 88.8, 89.6, 90.4, 91.6, 92.8] },
+
+            // REFF UTAMA
+            { words: ["Dan", "bila", "aku", "terlahir", "seribu", "kali", "lagi"], times: [95.0, 95.8, 96.5, 97.2, 98.4, 99.4, 100.2] },
+            { words: ["Di", "dunia", "yang", "lain,", "aku", "tak", "peduli"], times: [101.5, 102.1, 103.0, 103.6, 104.6, 105.4, 106.2] },
+            { words: ["Kau", "akan", "kucari"], times: [108.5, 109.3, 110.4] },
+            { words: ["Sampai", "kau", "tahu", "betapa", "kau", "kucintai"], times: [114.2, 115.1, 115.9, 116.8, 117.6, 118.8] }
+        ];
+
+        const lyricsBox = document.getElementById('lyricsBox');
+        const audio = document.getElementById('myAudio');
+
+        // Render struktur kata ke dalam HTML
+        lyricsData.forEach((lineData, lineIndex) => {
+            const lineDiv = document.createElement('div');
+            lineDiv.className = 'line';
+            lineDiv.setAttribute('id', `line-${lineIndex}`);
+
+            lineData.words.forEach((word, wordIndex) => {
+                const wordSpan = document.createElement('span');
+                wordSpan.className = 'word';
+                wordSpan.innerText = word;
+                wordSpan.setAttribute('id', `word-${lineIndex}-${wordIndex}`);
+                lineDiv.appendChild(wordSpan);
+            });
+
+            lyricsBox.appendChild(lineDiv);
+        });
+
+        // Sinkronisasi pemutaran lagu dengan sorotan kata
+        audio.addEventListener('timeupdate', () => {
+            const currentTime = audio.currentTime;
+            
+            lyricsData.forEach((lineData, lineIndex) => {
+                const lineDiv = document.getElementById(`line-${lineIndex}`);
+                
+                const startTime = lineData.times[0] - 0.5;
+                const endTime = lineData.times[lineData.times.length - 1] + 2.0;
+
+                if (currentTime >= startTime && currentTime <= endTime) {
+                    document.querySelectorAll('.line').forEach(l => l.classList.remove('active'));
+                    lineDiv.classList.add('active');
+
+                    lineData.times.forEach((time, wordIndex) => {
+                        const wordSpan = document.getElementById(`word-${lineIndex}-${wordIndex}`);
+                        if (currentTime >= time) {
+                            wordSpan.classList.add('highlight');
+                        } else {
+                            wordSpan.classList.remove('highlight');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
